@@ -8,12 +8,15 @@
 
 | المعرّف | المنتج | السعر النهائي | الحالة | رابط الصفحة |
 |---|---|---|---|---|
+| 1979 | Support pliable réglable en Aluminium pour ordinateur Portable | 2 050 دج | متاح للطلب | [1979](https://riachsaid.github.io/dzstorex/product.html?id=1979) |
 | 3123 | Gants Thermiques Chaudes Hivernaux Cataphote Unisexe Screen Touch | 2 050 دج | متاح للطلب | [3123](https://riachsaid.github.io/dzstorex/product.html?id=3123) |
 | 3206 | Bonnet LED Unisexe Rechargeable par USB – Gris | 2 100 دج | غير متاح للطلب (التوفر غير مؤكد) | [3206](https://riachsaid.github.io/dzstorex/product.html?id=3206) |
 | 3286 | Pack Hiver Manteau imperméable à capuche et Gants Thermiques Chaudes | 2 600 دج | غير متاح للطلب (التوفر غير مؤكد) | [3286](https://riachsaid.github.io/dzstorex/product.html?id=3286) |
 | 3305 | Smart Chauffage Électrique 2 Vitesses 800W | 4 100 دج | غير متاح للطلب (التوفر غير مؤكد) | [3305](https://riachsaid.github.io/dzstorex/product.html?id=3305) |
 | 3311 | Pack Hiver Cagoule a Capuche et Gants Thermiques Chaudes | 2 700 دج | غير متاح للطلب (التوفر غير مؤكد) | [3311](https://riachsaid.github.io/dzstorex/product.html?id=3311) |
 | 3321 | Cobra Chauffage Électrique Économique 3 Résistance 1200W | 6 000 دج | متاح للطلب | [3321](https://riachsaid.github.io/dzstorex/product.html?id=3321) |
+| 4082 | Mandoline Trancheuse à légumes multifonctionnelle – أداة تقطيع الخضر | 1 800 دج | متاح للطلب | [4082](https://riachsaid.github.io/dzstorex/product.html?id=4082) |
+| 4904 | AVEL Multiprise 3 Sockets avec 4 ports USB Cordon 1,8 m Enroulable – مقبس طاقة مع منافذ شحن | 2 650 دج | متاح للطلب | [4904](https://riachsaid.github.io/dzstorex/product.html?id=4904) |
 | 5181 | Ensemble De Pluie Imperméable Veste Et Pantalon pour une protection optimale V1 – بدلة مقاومة للماء | 2 600 دج | متاح للطلب | [5181](https://riachsaid.github.io/dzstorex/product.html?id=5181) |
 | 5220 | Chauffage Soufflant electrique puissant de 380W – مدفأة كهربائية قوية بقدرة 380 واط، بتصميم أنيق وكفاءة عالية | 4 300 دج | غير متاح للطلب (التوفر غير مؤكد) | [5220](https://riachsaid.github.io/dzstorex/product.html?id=5220) |
 | 5251 | Chauffage soufflant rapide 1200 W idéal pour la maison ou le bureau – سخان كهربائي محمول | 4 300 دج | متاح للطلب | [5251](https://riachsaid.github.io/dzstorex/product.html?id=5251) |

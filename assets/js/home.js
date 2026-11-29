@@ -97,6 +97,28 @@
       '<span class="summary-line"><span class="summary-label">المجموع:</span> ' + priceHtml(total, "price-inline") + ' <span class="summary-note">(دون التوصيل)</span></span>';
   }
 
+  // Published products are also committed to this repository as a static
+  // fallback. The n8n API stays authoritative when online; when it is offline
+  // the storefront still shows the products that were actually published.
+  async function loadPublishedFallback() {
+    try {
+      const res = await fetch("assets/data/published-products.json", { cache: "no-store" });
+      if (!res.ok) return [];
+      const data = await res.json();
+      return (data && data.products) || [];
+    } catch (error) {
+      console.warn("Published catalog fallback unavailable", error);
+      return [];
+    }
+  }
+
+  function showProducts() {
+    renderProducts();
+    if (window.DZStoreDiscuter) window.DZStoreDiscuter.attachCards(products);
+    populateSelect();
+    updateSummary();
+  }
+
   async function load() {
     if (loadingEl) loadingEl.classList.remove("hidden");
     if (errorEl) errorEl.classList.add("hidden");
@@ -104,13 +126,17 @@
     try {
       const data = await window.DZStoreAPI.getProducts();
       products = (data && data.products) || [];
-      renderProducts();
-      if (window.DZStoreDiscuter) window.DZStoreDiscuter.attachCards(products);
-      populateSelect();
-      updateSummary();
+      if (!products.length) products = await loadPublishedFallback();
+      showProducts();
       if (loadingEl) loadingEl.classList.add("hidden");
     } catch (error) {
       console.error(error);
+      products = await loadPublishedFallback();
+      if (products.length) {
+        showProducts();
+        if (loadingEl) loadingEl.classList.add("hidden");
+        return;
+      }
       if (loadingEl) loadingEl.classList.add("hidden");
       if (errorEl) {
         errorEl.classList.remove("hidden");

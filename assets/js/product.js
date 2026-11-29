@@ -215,6 +215,20 @@
     updateSummary();
   }
 
+  // The same published-products.json used by the homepage fallback keeps a
+  // product page reachable while the n8n API is offline.
+  async function loadPublishedFallback(id) {
+    try {
+      const res = await fetch("assets/data/published-products.json", { cache: "no-store" });
+      if (!res.ok) return null;
+      const data = await res.json();
+      return ((data && data.products) || []).find(function (p) { return String(p.id) === id; }) || null;
+    } catch (error) {
+      console.warn("Published product fallback unavailable", error);
+      return null;
+    }
+  }
+
   async function load() {
     if (!productId) {
       showError("لم يتم تحديد المنتج. اختر منتجاً من الصفحة الرئيسية.");
@@ -229,12 +243,16 @@
     try {
       const data = await window.DZStoreAPI.getProduct(productId);
       if (!data || !data.success || !data.product) {
+        const fallback = await loadPublishedFallback(productId);
+        if (fallback) { renderProduct(fallback); return; }
         showError("المنتج غير موجود.");
         return;
       }
       renderProduct(data.product);
     } catch (error) {
       console.error(error);
+      const fallback = await loadPublishedFallback(productId);
+      if (fallback) { renderProduct(fallback); return; }
       if (error.status === 404) showError("المنتج غير موجود.");
       else showError("تعذر تحميل المنتج حالياً. تحقق من اتصالك ثم أعد تحميل الصفحة.");
     }
