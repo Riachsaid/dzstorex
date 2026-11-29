@@ -1,0 +1,9 @@
+{
+  "generatedAt": "2026-11-29T12:15:00Z",
+  "note": "Verified Facebook Marketplace listing URLs created from the authorised personal account. This file only overlays links; the authoritative prices and descriptions stay in the n8n catalogue.",
+  "links": {
+    "1979": "https://www.facebook.com/marketplace/item/3778784312280461/",
+    "4082": "https://www.facebook.com/marketplace/item/1916806129852754/",
+    "4904": "https://www.facebook.com/marketplace/item/1768365901411193/"
+  }
+}

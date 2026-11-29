@@ -47,8 +47,17 @@
 | 6527 | Traceur intelligent InCard Smart Tag Apple Find My et Android IP67 | 4 350 دج | En ligne | <https://www.facebook.com/marketplace/item/29496595640031208> |
 | 6541 | Horloge islamique numérique Azan Al-Haramee HA-4010 | 5 100 دج | En ligne | <https://www.facebook.com/marketplace/item/29011125538555337> |
 
+## إعلانات Marketplace المنشورة (29/11/2026)
+
+| المعرّف | عنوان الإعلان | السعر | الحالة الظاهرة | رابط Marketplace |
+|---|---|---|---|---|
+| 1979 | Support pliable réglable en Aluminium pour ordinateur Portable | 2 050 دج | Publié | <https://www.facebook.com/marketplace/item/3778784312280461/> |
+| 4082 | Mandoline Trancheuse à légumes multifonctionnelle – أداة تقطيع الخضر | 1 800 دج | En cours d’examen (مراجعة فيسبوك) | <https://www.facebook.com/marketplace/item/1916806129852754/> |
+| 4904 | AVEL Multiprise 3 Sockets avec 4 ports USB Cordon 1,8 m Enroulable | 2 650 دج | En cours d’examen (مراجعة فيسبوك) | <https://www.facebook.com/marketplace/item/1768365901411193/> |
+
 > رابط Marketplace يأتي من حقل `marketplace_url` في جدول `dzstorex_products`، ويعرضه
-> زر «شاهد الإعلان على Marketplace» في صفحة المنتج تلقائياً.
+> زر «شاهد الإعلان على Marketplace» في صفحة المنتج تلقائياً. إلى حين تحديث الكتالوج،
+> تُعرض الروابط المؤكدة من `assets/data/marketplace-links.json` في المستودع دون تعديل الأسعار.
 
 ## صياغة مقترحة للمنشور
 

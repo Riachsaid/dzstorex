@@ -229,6 +229,25 @@
     }
   }
 
+  // Verified Marketplace listing URLs are kept in the repository so the product
+  // page can show them even while the n8n catalogue has not been refreshed.
+  // This never changes a price or a product field other than the listing link.
+  async function withMarketplaceLink(product) {
+    if (!product) return product;
+    try {
+      const res = await fetch("assets/data/marketplace-links.json", { cache: "no-store" });
+      if (!res.ok) return product;
+      const data = await res.json();
+      const url = data && data.links && data.links[String(product.id)];
+      if (url && !product.marketplaceUrl) {
+        return Object.assign({}, product, { marketplaceUrl: url });
+      }
+    } catch (error) {
+      console.warn("Marketplace links file unavailable", error);
+    }
+    return product;
+  }
+
   async function load() {
     if (!productId) {
       showError("لم يتم تحديد المنتج. اختر منتجاً من الصفحة الرئيسية.");
@@ -244,15 +263,15 @@
       const data = await window.DZStoreAPI.getProduct(productId);
       if (!data || !data.success || !data.product) {
         const fallback = await loadPublishedFallback(productId);
-        if (fallback) { renderProduct(fallback); return; }
+        if (fallback) { renderProduct(await withMarketplaceLink(fallback)); return; }
         showError("المنتج غير موجود.");
         return;
       }
-      renderProduct(data.product);
+      renderProduct(await withMarketplaceLink(data.product));
     } catch (error) {
       console.error(error);
       const fallback = await loadPublishedFallback(productId);
-      if (fallback) { renderProduct(fallback); return; }
+      if (fallback) { renderProduct(await withMarketplaceLink(fallback)); return; }
       if (error.status === 404) showError("المنتج غير موجود.");
       else showError("تعذر تحميل المنتج حالياً. تحقق من اتصالك ثم أعد تحميل الصفحة.");
     }
