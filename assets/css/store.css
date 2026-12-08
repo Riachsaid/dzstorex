@@ -736,6 +736,7 @@ button:disabled { opacity: .5; cursor: not-allowed; }
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   text-align: start;
+  unicode-bidi: plaintext;
 }
 
 .dz-msg--bot {

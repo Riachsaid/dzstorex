@@ -170,18 +170,27 @@
     messagesEl.scrollTop = messagesEl.scrollHeight;
   }
 
-  // A price written in a plain sentence ("... 3 550 دج") is reordered by the bidi
-  // algorithm inside this RTL page, so it is wrapped in invisible LRI/PDI controls and
-  // regrouped to the site's "3 550" format, keeping number-then-currency order.
-  function isolatePrices(text) {
-    if (typeof text !== "string" || text.indexOf("دج") === -1) return text;
-    return text.replace(/(\d[\d\u00a0\u202f \u2009]*)\s*دج/g, function (match, amount) {
-      const digits = String(amount).replace(/[^\d]/g, "");
-      if (!digits) return match;
-      const grouped = window.DZStoreFormatAmount
-        ? window.DZStoreFormatAmount(Number(digits))
-        : digits;
-      return "\u2066" + (grouped || digits) + " دج\u2069";
+  // LTR runs (prices, phone numbers) inside RTL/Darija text get reordered by the
+  // bidi algorithm, so they are wrapped in invisible LRI/PDI controls that keep
+  // number-then-currency and digit order intact. One pass, one wrap per run, so
+  // matches never nest inside each other.
+  const LTR_RUN_RE =
+    /(?:\+|00)213[\s.\-]?\d(?:[\s.\-]?\d){8,9}|\b0[567](?:[\s.\-]?\d){8,9}\b|(\d[\d\u00a0\u202f \u2009]*)\s*DA\b|(\d[\d\u00a0\u202f \u2009]*)\s*دج/gi;
+
+  function isolateLTR(text) {
+    if (typeof text !== "string" || !text) return text;
+    return text.replace(LTR_RUN_RE, function (match, daAmount, dzdAmount) {
+      if (dzdAmount !== undefined) {
+        // "3 550 دج" → regroup to the site's "3 550" thousands format.
+        const digits = String(dzdAmount).replace(/[^\d]/g, "");
+        if (!digits) return match;
+        const grouped = window.DZStoreFormatAmount
+          ? window.DZStoreFormatAmount(Number(digits))
+          : digits;
+        return "\u2066" + (grouped || digits) + " دج\u2069";
+      }
+      // "3 550 DA", +213 phone numbers, 0[567]… mobile numbers.
+      return "\u2066" + match + "\u2069";
     });
   }
 
@@ -192,7 +201,7 @@
     div.className = "dz-msg dz-msg--" + (type === "user" ? "user" : "bot");
     if (opts.error) div.className += " dz-msg--error";
     div.setAttribute("dir", "auto");
-    div.textContent = type === "user" ? text : isolatePrices(text);
+    div.textContent = isolateLTR(text);
     messagesEl.appendChild(div);
     scrollToBottom();
 
