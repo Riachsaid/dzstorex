@@ -723,6 +723,10 @@ button:disabled { opacity: .5; cursor: not-allowed; }
   display: flex;
   flex-direction: column;
   gap: 10px;
+  /* Keep the chat column LTR so agent bubbles sit left and user bubbles right,
+     chat-convention style. Each bubble carries its own dir="auto" so Arabic
+     text still renders RTL inside its own bubble. */
+  direction: ltr;
   scroll-behavior: smooth;
   background: radial-gradient(circle at top, rgba(71, 124, 255, .07), transparent 55%);
 }
